@@ -4,17 +4,17 @@ import { SITE_LANG } from "./siteConfig";
 // 评论系统配置
 export const commentConfig: CommentConfig = {
 	enable: true, // 启用评论功能。当设置为 false 时，评论组件将不会显示在文章区域。
-	system: "twikoo", // 评论系统选择: "twikoo" | "giscus"
+	system: "giscus", // 评论系统选择: "twikoo" | "giscus"
 	twikoo: {
 		envId: "https://twikoo.dreaife.tokyo",
 		lang: SITE_LANG,
 	},
 	giscus: {
-		repo: "your-github-username/your-repo-name",
-		repoId: "your-repo-id",
+		repo: "Hebi8/Mizuki",
+		repoId: "R_kgDORVfRhg",
 		category: "Announcements",
-		categoryId: "your-category-id",
-		mapping: "pathname",
+		categoryId: "DIC_kwDORVfRhs4DMgkf",
+		mapping: "specific",
 		strict: "0",
 		reactionsEnabled: "1",
 		emitMetadata: "0",

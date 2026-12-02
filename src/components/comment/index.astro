@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 
 import { commentConfig } from "@/config";
-import { removeFileExtension } from "@/utils/url-utils";
+import { getCanonicalPostSlugFromId } from "@/utils/post-variant-utils";
 
 import Giscus from "./Giscus.astro";
 import Twikoo from "./Twikoo.astro";
@@ -12,11 +12,23 @@ interface Props {
 	path?: string;
 }
 
+function normalizeCustomPath(rawPath?: string): string {
+	const trimmed = rawPath?.trim();
+	if (!trimmed) {
+		return "";
+	}
+	const withLeadingSlash = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+	const withoutLocale =
+		withLeadingSlash.replace(/^\/(?:cn|en|jp)(?=\/|$)/, "") || "/";
+	const normalized = withoutLocale.replace(/\/+$/, "");
+	return normalized || "/";
+}
+
 const { post, path: customPath } = Astro.props as Props;
 
 const path = post
-	? `/posts/${removeFileExtension(post.id)}`
-	: (customPath ?? "");
+	? `/posts/${getCanonicalPostSlugFromId(post)}`
+	: normalizeCustomPath(customPath);
 // const url = `${Astro.site?.href}${path}`;
 
 let commentService = "";
