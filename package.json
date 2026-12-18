@@ -31,7 +31,8 @@
 		"gsc:status": "bash scripts/gsc-weekly-codex-analysis.sh --status",
 		"prepare-fonts": "node scripts/prepare-fonts.mjs",
 		"check-fonts": "node scripts/check-font-loading.mjs",
-		"prepare-images": "node scripts/prepare-default-images.mjs"
+		"prepare-images": "node scripts/prepare-default-images.mjs",
+		"test:telegram-card": "node --test tests/telegram-card.test.mjs"
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.9",

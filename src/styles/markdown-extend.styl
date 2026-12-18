@@ -6,6 +6,9 @@
   p:has(+ a.card-x)
     margin-bottom: 0.25rem
 
+  p:has(+ a.card-telegram)
+    margin-bottom: 0.25rem
+
   blockquote.admonition
     > .bdm-title
       display: flex
@@ -570,6 +573,229 @@ a.card-x
 
     .xc-kind
       margin-left: 0
+
+a.card-telegram
+  display: grid
+  gap: 1rem
+  margin: 0.35rem 0 0.75rem
+  color: var(--tw-prose-body)
+  background: var(--license-block-bg)
+  border: 1px solid var(--line-divider)
+  border-radius: var(--radius-large)
+  text-decoration: none
+  overflow: hidden
+
+  &.telegram-post
+    grid-template-columns: minmax(10rem, 18rem) minmax(0, 1fr)
+    align-items: stretch
+    min-height: 8rem
+    padding: 0.75rem
+
+    &.no-image
+      grid-template-columns: 1fr
+      min-height: auto
+      padding: 1rem 1.1rem
+
+      .tgc-body
+        padding: 0
+
+      .tgc-text
+        -webkit-line-clamp: 5
+
+  &.telegram-channel
+    grid-template-columns: 4.5rem minmax(0, 1fr)
+    align-items: center
+    padding: 1rem 1.15rem
+
+    &.no-avatar
+      grid-template-columns: 1fr
+
+    .tgc-body
+      padding: 0
+
+    .tgc-title
+      margin-bottom: 0.25rem
+
+    .tgc-text
+      -webkit-line-clamp: 3
+
+    .tgc-url
+      padding-top: 0.55rem
+
+  &:hover
+    background-color: var(--btn-regular-bg-hover)
+    border-color: var(--primary)
+
+    .tgc-title
+      color: var(--btn-content)
+
+    .tgc-logo
+      background: var(--primary)
+      color: var(--deep-text)
+
+  &:active
+    scale: .99
+    background-color: var(--btn-regular-bg-active)
+
+  .tgc-body
+    display: flex
+    flex-direction: column
+    min-width: 0
+    padding: 0.2rem 0.1rem
+
+  .tgc-meta
+    display: flex
+    align-items: center
+    gap: 0.45rem
+    min-width: 0
+    margin-bottom: 0.5rem
+    color: var(--tw-prose-body)
+    font-size: 0.8rem
+    line-height: 1.2
+    opacity: 0.76
+
+  .tgc-logo
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    min-width: 1.45rem
+    height: 1.25rem
+    padding: 0 0.25rem
+    flex: 0 0 auto
+    border-radius: 0.35rem
+    background: var(--tw-prose-headings)
+    color: var(--card-bg)
+    font-size: 0.65rem
+    font-weight: 800
+    line-height: 1
+
+  .tgc-author
+    overflow: hidden
+    color: var(--tw-prose-headings)
+    font-weight: 650
+    text-overflow: ellipsis
+    white-space: nowrap
+
+  .tgc-handle
+    overflow: hidden
+    max-width: 12rem
+    text-overflow: ellipsis
+    white-space: nowrap
+
+  .tgc-kind
+    margin-left: auto
+    padding-left: 0.5rem
+    color: var(--tw-prose-body)
+    font-size: 0.72rem
+    text-transform: uppercase
+    letter-spacing: 0
+    opacity: 0.68
+
+  .tgc-title
+    display: -webkit-box
+    overflow: hidden
+    margin-bottom: 0.45rem
+    color: var(--tw-prose-headings)
+    font-size: 1.05rem
+    font-weight: 650
+    line-height: 1.35
+    -webkit-box-orient: vertical
+    -webkit-line-clamp: 2
+
+  .tgc-text
+    display: -webkit-box
+    overflow: hidden
+    color: var(--tw-prose-body)
+    font-size: 0.94rem
+    line-height: 1.55
+    opacity: 0.9
+    -webkit-box-orient: vertical
+    -webkit-line-clamp: 4
+    white-space: pre-wrap
+
+  .tgc-stats
+    overflow: hidden
+    margin-top: 0.35rem
+    color: var(--tw-prose-body)
+    font-size: 0.8rem
+    line-height: 1.3
+    text-overflow: ellipsis
+    white-space: nowrap
+    opacity: 0.72
+
+  .tgc-url
+    overflow: hidden
+    margin-top: auto
+    padding-top: 0.75rem
+    color: var(--tw-prose-body)
+    font-size: 0.78rem
+    line-height: 1.2
+    text-overflow: ellipsis
+    white-space: nowrap
+    opacity: 0.62
+
+  .tgc-avatar-wrap
+    position: relative
+    align-self: start
+    overflow: hidden
+    width: 4.5rem
+    height: 4.5rem
+    flex: 0 0 auto
+    border-radius: 1rem
+    background: var(--btn-regular-bg)
+
+  .tgc-avatar
+    display: block
+    width: 100%
+    height: 100%
+    margin: 0
+    object-fit: cover
+    cursor: inherit
+
+  .tgc-media
+    position: relative
+    align-self: start
+    overflow: hidden
+    width: 100%
+    min-height: 0
+    aspect-ratio: 16 / 9
+    border-radius: 0.75rem
+    background: var(--btn-regular-bg)
+
+  .tgc-image
+    display: block
+    position: absolute
+    inset: 0
+    width: 100%
+    height: 100%
+    margin: 0
+    object-fit: cover
+    cursor: inherit
+
+.card-telegram, .tgc-logo, .tgc-title, .tgc-text, .tgc-avatar-wrap, .tgc-avatar, .tgc-media, .tgc-image
+  transition-property: color, background-color, border-color, opacity, scale
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1)
+  transition-duration: 0.15s
+
+@media (max-width: 640px)
+  a.card-telegram.telegram-post
+    grid-template-columns: 1fr
+
+    .tgc-media
+      order: -1
+      min-height: 0
+
+    .tgc-kind
+      margin-left: 0
+
+  a.card-telegram.telegram-channel.has-avatar
+    grid-template-columns: 3.5rem minmax(0, 1fr)
+    gap: 0.85rem
+
+    .tgc-avatar-wrap
+      width: 3.5rem
+      height: 3.5rem
+      border-radius: 0.85rem
 
 // Mermaid 图表样式
 .mermaid-diagram-container

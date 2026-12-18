@@ -17,6 +17,7 @@ describe("feed content post-processing", () => {
 				<div role="tabpanel" id="two" hidden><pre><code>pnpm build</code></pre></div>
 			</div>
 			<a class="card-wiki-link" href="../guide/"><div class="wlc-title">Guide</div><div class="wlc-description">Wiki summary</div></a>
+			<a class="card-telegram no-styling telegram-channel has-avatar" href="https://t.me/inkks1996"><div class="tgc-avatar-wrap"><img class="tgc-avatar" src="/_image-previews/0123456789abcdef01234567.jpg" alt=""></div><div class="tgc-body"><div class="tgc-meta"><span class="tgc-logo" aria-hidden="true">TG</span><span class="tgc-handle">@inkks1996</span><span class="tgc-kind">Channel</span></div><div class="tgc-title">inkks的日常记录</div><div class="tgc-stats">3 subscribers</div><div class="tgc-url">t.me/inkks1996</div></div></a>
 			<span class="katex"><math><mrow><mi>E</mi><mo>=</mo><mi>m</mi></mrow></math></span>
 			<img src="/images/fixture.webp" alt="Fixture" onerror="alert(1)">
 			<a href="/about/" data-content-link-kind="internal" onclick="alert(1)">About</a>
@@ -34,6 +35,12 @@ describe("feed content post-processing", () => {
 		assert.match(result, /const target = "feed"/);
 		assert.match(result, /pnpm build/);
 		assert.match(result, /Wiki summary/);
+		assert.match(result, /inkks的日常记录/);
+		assert.match(
+			result,
+			/src="https:\/\/example\.com\/_image-previews\/0123456789abcdef01234567\.jpg"/,
+		);
+		assert.match(result, /href="https:\/\/t\.me\/inkks1996"/);
 		assert.match(result, /<math>/);
 		assert.match(result, /href="https:\/\/example\.com\/posts\/guide\/"/);
 		assert.match(result, /src="https:\/\/example\.com\/images\/fixture\.webp"/);

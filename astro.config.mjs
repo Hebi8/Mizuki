@@ -27,6 +27,7 @@ import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.m
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { ImageGridComponent } from "./src/plugins/rehype-component-image-grid.mjs";
 import { SiteCardComponent } from "./src/plugins/rehype-component-site-card.mjs";
+import { TelegramCardComponent } from "./src/plugins/rehype-component-telegram-card.mjs";
 import { XCardComponent } from "./src/plugins/rehype-component-x-card.mjs";
 import { rehypeContentLinks } from "./src/plugins/rehype-content-links.mjs";
 import { rehypeMarkdownImages } from "./src/plugins/rehype-markdown-images.mjs";
@@ -39,6 +40,10 @@ import { remarkFixGithubAdmonitions } from "./src/plugins/remark-fix-github-admo
 import { remarkMarkSectionized } from "./src/plugins/remark-mark-sectionized.mjs";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
 import { remarkSiteMetadata } from "./src/plugins/remark-site-metadata.mjs";
+import {
+	remarkTelegramMetadata,
+	resolveTelegramFetchEnabled,
+} from "./src/plugins/remark-telegram-metadata.mjs";
 import { remarkWikiLink } from "./src/plugins/remark-wiki-link.mjs";
 import { remarkXMetadata } from "./src/plugins/remark-x-metadata.mjs";
 import { largeContentStorePlugin } from "./src/plugins/vite-large-content-store.mjs";
@@ -306,6 +311,12 @@ export default defineConfig({
 				],
 				remarkXMetadata,
 				[
+					remarkTelegramMetadata,
+					{
+						fetch: resolveTelegramFetchEnabled(),
+					},
+				],
+				[
 					remarkWikiLink,
 					{
 						permalink: permalinkConfig,
@@ -339,6 +350,8 @@ export default defineConfig({
 							github: GithubCardComponent,
 							grid: ImageGridComponent,
 							site: SiteCardComponent,
+							telegram: TelegramCardComponent,
+							tg: TelegramCardComponent,
 							x: XCardComponent,
 							note: (x, y) => AdmonitionComponent(x, y, "note"),
 							tip: (x, y) => AdmonitionComponent(x, y, "tip"),

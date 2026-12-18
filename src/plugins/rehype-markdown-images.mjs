@@ -4,6 +4,7 @@ const WIDTH_TOKEN = /(?:^|\s)w-(\d{1,3})%(?=\s|$)/g;
 const SKIP_CLASSES = new Set([
 	"card-wiki-link",
 	"card-site",
+	"card-telegram",
 	"card-x",
 	"diagram-container",
 	"image-grid",
