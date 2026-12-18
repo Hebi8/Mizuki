@@ -233,6 +233,7 @@ Mizuki supports enhanced features beyond standard GitHub Flavored Markdown:
 - **Code Highlighting:** Advanced syntax highlighting with line numbers and copy buttons
 - **GitHub Cards:** Embed repository cards using `::github{repo="user/repo"}`
 - **X Cards:** Embed a public post using `::x{url="https://x.com/user/status/123"}`. For an X Article, prefer its wrapper post URL with `kind="article"`; direct `/i/article/…` URLs may require manual `title`, `text`, and `image` attributes because X does not expose anonymous metadata for every Article.
+- **Telegram Cards:** Embed a public channel or channel post using `::telegram{url="https://t.me/channel"}` or `::telegram{url="https://t.me/channel/123"}` (alias `::tg{url="..."}`), with build-time metadata extraction and locally cached avatar/media previews.
 
 ### 🎨 Visual Elements
 
@@ -250,17 +251,18 @@ Mizuki supports enhanced features beyond standard GitHub Flavored Markdown:
 
 All commands are run from the project root:
 
-| Command                    | Action                                     |
-| :------------------------- | :----------------------------------------- |
-| `pnpm install`             | Install dependencies                       |
-| `pnpm dev`                 | Start local dev server at `localhost:4321` |
-| `pnpm build`               | Build production site to `./dist/`         |
-| `pnpm preview`             | Preview build locally before deployment    |
-| `pnpm check`               | Run Astro error checking                   |
-| `pnpm format`              | Format code with Prettier                  |
-| `pnpm lint`                | Check and fix code issues                  |
-| `pnpm new-post <filename>` | Create a new blog post                     |
-| `pnpm astro ...`           | Run Astro CLI commands                     |
+| Command                    | Action                                        |
+| :------------------------- | :-------------------------------------------- |
+| `pnpm install`             | Install dependencies                          |
+| `pnpm dev`                 | Start local dev server at `localhost:4321`    |
+| `pnpm build`               | Build production site to `./dist/`            |
+| `pnpm preview`             | Preview build locally before deployment       |
+| `pnpm check`               | Run Astro error checking                      |
+| `pnpm format`              | Format code with Prettier                     |
+| `pnpm lint`                | Check and fix code issues                     |
+| `pnpm test:telegram-card`  | Run offline Telegram card regression tests    |
+| `pnpm new-post <filename>` | Create a new blog post                        |
+| `pnpm astro ...`           | Run Astro CLI commands                        |
 
 ## 🎯 Configuration Guide
 

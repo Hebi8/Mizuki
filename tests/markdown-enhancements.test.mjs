@@ -75,7 +75,7 @@ describe("Markdown AST enhancements", () => {
 		assert.equal(tree.children[0], raw);
 	});
 
-	it("honors data-no-enhance and existing figure boundaries", () => {
+	it("honors data-no-enhance, card-telegram, and existing figure boundaries", () => {
 		const makeImage = (alt) => ({
 			type: "element",
 			tagName: "img",
@@ -84,6 +84,7 @@ describe("Markdown AST enhancements", () => {
 		});
 		const protectedImage = makeImage("Protected w-40%");
 		const figureImage = makeImage("Figure w-50%");
+		const telegramImage = makeImage("Telegram w-60%");
 		const tree = {
 			type: "root",
 			children: [
@@ -99,6 +100,14 @@ describe("Markdown AST enhancements", () => {
 					properties: {},
 					children: [figureImage],
 				},
+				{
+					type: "element",
+					tagName: "a",
+					properties: {
+						className: ["card-telegram", "no-styling", "telegram-channel"],
+					},
+					children: [telegramImage],
+				},
 			],
 		};
 
@@ -109,6 +118,8 @@ describe("Markdown AST enhancements", () => {
 		assert.equal(tree.children[1].children[0], figureImage);
 		assert.equal(figureImage.properties.alt, "Figure w-50%");
 		assert.equal(tree.children[1].children.length, 1);
+		assert.equal(tree.children[2].children[0], telegramImage);
+		assert.equal(telegramImage.properties.alt, "Telegram w-60%");
 	});
 
 	it("matches only valid HTTP image host patterns", () => {

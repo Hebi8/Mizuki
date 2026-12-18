@@ -47,6 +47,8 @@ jobs:
           SITE_CARD_FETCH_TIMEOUT_MS: "30000"
           X_CARD_FETCH_METADATA: "true"
           X_CARD_FETCH_TIMEOUT_MS: "10000"
+          TELEGRAM_CARD_FETCH_METADATA: "true"
+          TELEGRAM_CARD_FETCH_TIMEOUT_MS: "10000"
           CONTENT_REPO_URL: ${{ secrets.CONTENT_REPO_URL }}
           BANGUMI_AUTH_TOKEN: ${{ secrets.BANGUMI_AUTH_TOKEN }}
 
